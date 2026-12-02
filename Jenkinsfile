@@ -22,7 +22,7 @@ pipeline {
             steps {
                 sh '''
                     . .venv/bin/activate
-                    python3 -c "from app import app; print('Flask application imported successfully')"
+                    python3 -m unittest discover -s tests -v
                 '''
             }
         }
