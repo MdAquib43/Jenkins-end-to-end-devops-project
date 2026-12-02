@@ -17,7 +17,7 @@ spec:
         - name: ecr-secret
       containers:
         - name: flask-container
-          image: 237162087889.dkr.ecr.us-east-1.amazonaws.com/flask-devops-app:ff62905
+          image: 237162087889.dkr.ecr.us-east-1.amazonaws.com/flask-devops-app:6cbc842
           ports:
             - containerPort: 5000
           resources:
