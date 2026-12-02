@@ -39,11 +39,19 @@ pipeline {
         stage('Push to AWS ECR') {
             steps {
                 sh '''
-                    aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 237162087889.dkr.ecr.us-east-1.amazonaws.com
+                    AWS_ACCOUNT_ID=237162087889
+                    AWS_REGION=us-east-1
+                    ECR_REPO=flask-devops-app
+                    IMAGE_TAG=$(git rev-parse --short HEAD)
+                    ECR_URI=$AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/$ECR_REPO
 
-                    docker tag flask-devops-app:latest 237162087889.dkr.ecr.us-east-1.amazonaws.com/flask-devops-app:v1
+                    aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com
 
-                    docker push 237162087889.dkr.ecr.us-east-1.amazonaws.com/flask-devops-app:v1
+                    docker tag flask-devops-app:latest $ECR_URI:$IMAGE_TAG
+                    docker tag flask-devops-app:latest $ECR_URI:latest
+
+                    docker push $ECR_URI:$IMAGE_TAG
+                    docker push $ECR_URI:latest
                 '''
             }
         }
