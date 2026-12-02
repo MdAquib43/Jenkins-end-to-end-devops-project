@@ -6,8 +6,8 @@ app = Flask(__name__)
 @app.route("/")
 def home():
     return jsonify({
-        "message": "Welcome to our DevOps project - Version 2!",
-        "version": "v2",
+        "message": "Welcome to our DevOps project - Version 3!",
+        "version": "v3",
         "hostname": socket.gethostname(),
         "status": "Running"
     })
