@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -34,14 +35,27 @@ pipeline {
                 '''
             }
         }
+
+        stage('Push to AWS ECR') {
+            steps {
+                sh '''
+                    aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 237162087889.dkr.ecr.us-east-1.amazonaws.com
+
+                    docker tag flask-devops-app:latest 237162087889.dkr.ecr.us-east-1.amazonaws.com/flask-devops-app:v1
+
+                    docker push 237162087889.dkr.ecr.us-east-1.amazonaws.com/flask-devops-app:v1
+                '''
+            }
+        }
     }
 
     post {
         success {
-            echo 'CI Pipeline and Docker build completed successfully!'
+            echo 'CI Pipeline, Docker build and ECR push completed successfully!'
         }
         failure {
             echo 'Pipeline failed. Check the console output.'
         }
     }
 }
+
